@@ -1,0 +1,1 @@
+export default function Success(){ return <main className="container my-10"><h1 className="text-2xl font-bold">Оплата успешно завершена</h1><p className="text-white/80">Подписка активна. Можно загружать файлы.</p></main> }

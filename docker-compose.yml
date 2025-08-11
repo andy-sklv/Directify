@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [ net ]
+  api:
+    build: ./api
+    restart: always
+    env_file: .env
+    depends_on: [ postgres ]
+    volumes:
+      - files:${STORAGE_DIR}
+    networks: [ net ]
+  web:
+    environment:
+      - NEXT_PUBLIC_API_URL=https://${PUBLIC_APP_DOMAIN}
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: "https://${PUBLIC_APP_DOMAIN}"
+    restart: always
+    env_file: .env
+    depends_on: [ api ]
+    networks: [ net ]
+  cron:
+    build: ./worker/cron
+    restart: always
+    env_file: .env
+    depends_on: [ api ]
+    networks: [ net ]
+  caddy:
+    image: caddy:2.8
+    restart: always
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [ web, api ]
+    networks: [ net ]
+
+volumes:
+  pgdata:
+  files:
+  caddydata:
+  caddyconfig:
+
+networks:
+  net:

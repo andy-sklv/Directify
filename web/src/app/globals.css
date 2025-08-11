@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0b0f;
+  --fg: #e6e6f0;
+  --muted: #a0a0b8;
+  --primary: #6c6cff;
+  --accent: #00ffd1;
+}
+body { background: var(--bg); color: var(--fg); }
+.gradient { background: radial-gradient(60% 60% at 50% 0%, rgba(108,108,255,.25), transparent 60%), radial-gradient(40% 40% at 0% 100%, rgba(0,255,209,.15), transparent 60%); }
+.card { @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur; }
+.btn { @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-ghost { @apply border border-white/15; }
+.container { @apply max-w-6xl mx-auto px-4; }
